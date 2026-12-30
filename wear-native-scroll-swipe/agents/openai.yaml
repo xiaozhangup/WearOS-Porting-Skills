@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wear OS 原生滚动条与右滑退出"
+  short_description: "为圆屏手表应用接入系统滚动条和窗口右滑退出，保留应用内导航"
+  default_prompt: "用 $wear-native-scroll-swipe 检查这个 Wear OS 应用，接入手表系统滚动条和右滑退出，并保留应用内逐级返回。"
