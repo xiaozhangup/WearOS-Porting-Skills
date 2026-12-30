@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wear OS 手表应用下载安装"
+  short_description: "用手机模拟器和 Aurora Store 下载手表原包，核验后通过 ADB 安装"
+  default_prompt: "用 $wear-apk-install 下载我指定的 Wear OS 应用，按连接的手表选择架构，核验原包并安装。"
