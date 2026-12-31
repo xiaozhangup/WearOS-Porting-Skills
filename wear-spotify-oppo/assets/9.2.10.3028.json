@@ -1,0 +1,232 @@
+{
+  "classes/te5.smali": {
+    "before": "817e04ab4f9138840a54ba9b29ca2fbb2e68f44b0fafc5bda7d8595bdd467a9c",
+    "after": "60970d090d2fe7553b36ea6e416237ed4b81433ea2d4e860396eb1ea31b7b16e",
+    "edits": [
+      {
+        "at": 682,
+        "remove": 0,
+        "insert": [
+          "",
+          "    iget-object v1, p0, Lef5;->a:Landroid/content/Context;",
+          "    invoke-virtual {v1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+          "    move-result-object v1",
+          "    invoke-virtual {v1}, Landroid/content/pm/PackageManager;->getSystemSharedLibraryNames()[Ljava/lang/String;",
+          "    move-result-object v1",
+          "    if-eqz v1, :no_wear_nodes",
+          "    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;",
+          "    move-result-object v1",
+          "    const-string p3, \"com.google.android.wearable\"",
+          "    invoke-interface {v1, p3}, Ljava/util/List;->contains(Ljava/lang/Object;)Z",
+          "    move-result v1",
+          "    if-nez v1, :query_wear_nodes",
+          "    :no_wear_nodes",
+          "    new-instance v1, Ljava/util/ArrayList;",
+          "    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V",
+          "    new-instance v2, Lxxd;",
+          "    invoke-direct {v2, p1, v1}, Lxxd;-><init>(Ljava/lang/String;Ljava/util/ArrayList;)V",
+          "    return-object v2",
+          "    :query_wear_nodes"
+        ]
+      }
+    ]
+  },
+  "classes/sdd.smali": {
+    "before": "938af930b57f6babe28f6bd7ffae994c3510834da0cf548f5c96efe47069d33d",
+    "after": "db42f4a4a2eb4f5784213dbe0b5290ccc6794545fa3d51630d848b6fc8860715",
+    "edits": [
+      {
+        "at": 122,
+        "remove": 0,
+        "insert": [
+          "",
+          "    const/16 v0, 0xb",
+          "    invoke-virtual {p0, v0}, Landroid/app/Activity;->requestWindowFeature(I)Z"
+        ]
+      },
+      {
+        "at": 439,
+        "remove": 0,
+        "insert": [
+          "    invoke-static {v8}, Llocal/wear/SystemScrollBar;->attach(Landroid/app/Activity;)V",
+          ""
+        ]
+      }
+    ]
+  },
+  "classes/c47.smali": {
+    "before": "c7978932c8beb336bb0726689fb1424900323b93a2ff7bbdf6d5c1a8c07ee403",
+    "after": "985be588135ffa7bcbf4ba33b0bb607db68dc807bfbbd449ea74c834efafb72f",
+    "edits": [
+      {
+        "at": 2178,
+        "remove": 0,
+        "insert": [
+          "    invoke-static {v0}, Llocal/wear/SystemScrollBar;->setNavigationStack(Ljava/util/List;)V",
+          ""
+        ]
+      }
+    ]
+  },
+  "classes/iy0.smali": {
+    "before": "acd88273448d0ed28b8fc90fe1d8024241a03f20cdd49d0e7c7182d321467a22",
+    "after": "33bf2043018a178fc38009e713bc4bf4cd6a69d7db2f4de69bedf6b822bfdfe6",
+    "edits": [
+      {
+        "at": 170,
+        "remove": 15,
+        "insert": [
+          "    const-string v1, \"android.settings.bluetooth.HEADSET\"",
+          "",
+          "    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V",
+          "",
+          "    const-string v1, \"com.android.settings\"",
+          "",
+          "    invoke-virtual {v0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;"
+        ]
+      },
+      {
+        "at": 230,
+        "remove": 0,
+        "insert": [
+          "    iget-boolean v2, v1, Landroid/content/pm/ActivityInfo;->exported:Z",
+          "",
+          "    if-eqz v2, :cond_24",
+          ""
+        ]
+      }
+    ]
+  },
+  "classes/owa.smali": {
+    "before": "4ad020e7c39b6771f9bdabda127e294c5d9bf381c7e37c77b0a7c2f5cd1ee1c9",
+    "after": "8794d1f55a84e85feda862ced7ea488809331a9b5832b67dd933386a24bae43f",
+    "edits": [
+      {
+        "at": 126,
+        "remove": 0,
+        "insert": [
+          "    invoke-interface {v1}, Lpf3;->p0()Lwx;",
+          "    move-result-object v7",
+          "    invoke-virtual {v7}, Lwx;->n()Lf21;",
+          "    move-result-object v7",
+          "    invoke-static {v7}, Ljk;->a(Lf21;)Landroid/graphics/Canvas;",
+          "    move-result-object v7",
+          "    invoke-interface {v1}, Lpf3;->d()J",
+          "    move-result-wide v8",
+          "    move-object v11, v7",
+          "    move-wide v12, v8",
+          "    move v14, v3",
+          "    move v15, v6",
+          "    iget-wide v8, v0, Lowa;->r:J",
+          "    invoke-static {v8, v9}, Lbf1;->c(J)F",
+          "    move-result v16",
+          "    invoke-static/range {v11 .. v16}, Llocal/wear/SystemScrollBar;->drawIndicator(Landroid/graphics/Canvas;JFFF)Z",
+          "    move-result v7",
+          "    if-eqz v7, :compose_indicator",
+          "    sget-object v0, Ltuc;->a:Ltuc;",
+          "    return-object v0",
+          "",
+          "    :compose_indicator"
+        ]
+      }
+    ]
+  },
+  "classes/g29.smali": {
+    "before": "458e312b2441851f7097945b312f3828067288b7c4964a9d8364617226e95e66",
+    "after": "d3de7730bc34de0dbacf124d25eaef5686ff4fb308971ad8fa2ee13c0bb0386b",
+    "edits": [
+      {
+        "at": 9176,
+        "remove": 33,
+        "insert": [
+          "    invoke-static {v4}, Llocal/wear/SystemScrollBar;->nativeOpacity(F)F",
+          "    move-result v7",
+          "    const/high16 v8, 0x3f800000    # 1.0f",
+          ""
+        ]
+      }
+    ]
+  },
+  "classes/yt.smali": {
+    "before": "7cb482c1afacdc8a1c7043c2605383ddb90f33d0e3fa1bf981b66cfac7107378",
+    "after": "ce6eb85a137d55638917d5e87d5f75d5a9f0bf13a39b63bdde5f1124ba0befb7",
+    "edits": [
+      {
+        "at": 27,
+        "remove": 0,
+        "insert": [
+          "",
+          "    invoke-static {}, Llocal/wear/SystemScrollBar;->pagerInset()F",
+          "    move-result p1",
+          "    invoke-static {}, Llocal/wear/SystemScrollBar;->pagerStroke()F",
+          "    move-result p6",
+          "    const/high16 p2, 0x3f000000",
+          "    mul-float/2addr p2, p6"
+        ]
+      },
+      {
+        "at": 219,
+        "remove": 1,
+        "insert": [
+          "    # Arc length along the centerline, excluding the two round caps.",
+          "    const v14, 0x3f060a92    # pi / 6",
+          "    mul-float/2addr v14, v2"
+        ]
+      },
+      {
+        "at": 251,
+        "remove": 13,
+        "insert": [
+          "    invoke-static {v1}, Llocal/wear/SystemScrollBar;->pagerExpansion(F)F",
+          "    move-result v1",
+          "    move/from16 v23, v1",
+          "    mul-float v22, v22, v1",
+          "",
+          "    invoke-static {v8, v11, v1}, Lg29;->f0(FFF)F",
+          "",
+          "    move-result v1",
+          "",
+          "    move/from16 v8, v23"
+        ]
+      },
+      {
+        "at": 269,
+        "remove": 9,
+        "insert": [
+          "    move/from16 v9, v23"
+        ]
+      },
+      {
+        "at": 873,
+        "remove": 73,
+        "insert": [
+          "    invoke-static {v2}, Llocal/wear/SystemScrollBar;->pagerOpacity(F)F",
+          "    move-result v3",
+          "    const/4 v4, 0x0",
+          "    cmpg-float v4, v3, v4",
+          "    if-lez v4, :cond_373",
+          "",
+          "    move/from16 v2, v22",
+          "    const/high16 v4, 0x3e800000    # 0.25f"
+        ]
+      }
+    ]
+  },
+  "classes2/androidx/wear/ambient/AmbientDelegate.smali": {
+    "before": "3763e9876590139f27449c4f6c523a3229f464dbf776895fd320640db594221e",
+    "after": "700be17440335d1d66d67dd28f33f0002d280624c97159908175f58b5422a8b2",
+    "edits": [
+      {
+        "at": 78,
+        "remove": 0,
+        "insert": [
+          "",
+          "    sget-boolean v0, Landroidx/wear/ambient/SharedLibraryVersion$PresenceHolder;->a:Z",
+          "    if-nez v0, :with_ambient",
+          "    return-void",
+          "    :with_ambient"
+        ]
+      }
+    ]
+  }
+}
